@@ -46,8 +46,11 @@ recurring_tx_file = "recurring.ledger"
 commodity_pairs = [
     { symbol = "AAPL", base_currency = "USD", quote_currency = "AAPL", is_append_space = true },
     { symbol = "BTC-USD", base_currency = "USD", quote_currency = "BTC", is_append_space = false },
+    { symbol = "USDSGD=x", base_currency = "USD", quote_currency = "S$", is_append_space = false, decimals = 4 },
 ]
 ```
+
+Prices are rounded to 2 decimal places; set `decimals` on a pair for more (or fewer), e.g. 4 for an exchange rate.
 
 Clean Up Journal drops directives and comments, so keep them in the header file, which the cleaned journal includes.
 

@@ -4,7 +4,7 @@ import math
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING, TypedDict, cast
+from typing import TYPE_CHECKING, NotRequired, TypedDict, cast
 
 from hhelper.helpers.return_status import STATUS
 from hhelper.helpers.safe_write import safe_write
@@ -23,6 +23,8 @@ class CommodityPairConfig(TypedDict):
     base_currency: str
     quote_currency: str
     is_append_space: bool
+    # decimal places the price is rounded to (default 2), e.g. 4 for an exchange rate
+    decimals: NotRequired[int]
 
 
 @dataclass
@@ -31,6 +33,7 @@ class CommodityPair:
     base_currency: str
     quote_currency: str
     is_append_space: bool
+    decimals: int = 2
 
 
 def fetch_hist_price(name: str, start_date: datetime) -> pd.DataFrame:
@@ -49,7 +52,11 @@ def fetch_hist_price(name: str, start_date: datetime) -> pd.DataFrame:
 
 
 def parse_hledger_format(
-    price_history: pd.DataFrame, commodity1: str, commodity2: str, append_space: bool
+    price_history: pd.DataFrame,
+    commodity1: str,
+    commodity2: str,
+    append_space: bool,
+    decimals: int = 2,
 ) -> list[str]:
     prices = []
 
@@ -62,7 +69,7 @@ def parse_hledger_format(
             continue
 
         prices.append(
-            f"P {index.date()} {commodity1} {commodity2}{' ' if append_space else ''}{round(close, 2)}\n"
+            f"P {index.date()} {commodity1} {commodity2}{' ' if append_space else ''}{round(close, decimals)}\n"
         )
 
     return prices
@@ -129,6 +136,7 @@ def fetch_price(
             pair.base_currency,
             pair.quote_currency,
             pair.is_append_space,
+            pair.decimals,
         )
 
         if prices:
