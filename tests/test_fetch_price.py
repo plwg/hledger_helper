@@ -68,6 +68,18 @@ def test_parse_hledger_format_without_space() -> None:
     assert prices == ["P 2024-03-02 USD S$1.35\n"]
 
 
+def test_parse_hledger_format_with_decimals() -> None:
+    prices = parse_hledger_format(
+        history([("2024-03-02", 1.298765)]),
+        "USD",
+        "S$",
+        append_space=False,
+        decimals=4,
+    )
+
+    assert prices == ["P 2024-03-02 USD S$1.2988\n"]
+
+
 def test_replaces_only_recent_prices_of_fetched_pairs(
     tmp_path: Path, term, answers, downloads, capsys: pytest.CaptureFixture
 ) -> None:
