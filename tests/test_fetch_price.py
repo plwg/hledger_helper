@@ -143,6 +143,19 @@ def test_missing_price_file_is_created(
     assert prices.read_text() == "P 2024-03-02 ETH USD 3050.0\n"
 
 
+@pytest.mark.parametrize("last_line", ["; my prices", "P 2024-03-01 GOLD USD 2000.0"])
+def test_kept_line_without_final_newline_does_not_swallow_a_price(
+    tmp_path: Path, term, downloads, last_line: str
+) -> None:
+    prices = tmp_path / "prices.txt"
+    prices.write_text(last_line)
+    downloads["ETH-USD"] = [("2024-03-02", 3050.0)]
+
+    assert fetch_price(prices, [ETH], term, confirm=False) == STATUS.WAIT
+
+    assert prices.read_text() == f"{last_line}\nP 2024-03-02 ETH USD 3050.0\n"
+
+
 def test_price_file_without_dates_fetches_recent_prices(
     tmp_path: Path, term, answers, monkeypatch: pytest.MonkeyPatch
 ) -> None:

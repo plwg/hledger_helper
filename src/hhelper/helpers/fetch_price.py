@@ -102,6 +102,8 @@ def fetch_price(
     if price_file_path.is_file():
         with price_file_path.open() as file_object:
             lines = file_object.readlines()
+        if lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
     else:
         print(f"{price_file_path} does not exist yet; it will be created")
         lines = []
