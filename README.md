@@ -9,7 +9,7 @@ A terminal menu for routine chores on [hledger](https://hledger.org/) journals.
 
 ## Install
 
-Requires Python 3.11+ and hledger 1.52+ (CI tests 1.52.4 and the 2.0 pre-release 1.99.5).
+Requires Python 3.11+ and hledger 1.52+ (CI tests 1.52.4 and 2.0.4).
 
 ```bash
 uv tool install hhelper
