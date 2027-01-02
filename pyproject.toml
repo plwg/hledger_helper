@@ -3,6 +3,7 @@ name = "hhelper"
 version = "0.5.3"
 description = "Helper Functions for hledger plain text accounting"
 readme = "README.md"
+license-files = ["LICENSE"]
 authors = [
     { name = "plwg", email = "56353330+plwg@users.noreply.github.com" }
 ]
@@ -29,8 +30,14 @@ dev = [
 hh = "hhelper:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Tests and the example config are left out of the sdist by default
+source-include = ["tests/**", "example_config.toml"]
+# uv_build does not read .gitignore; this applies to the wheel as well
+source-exclude = [".ruff_cache"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
